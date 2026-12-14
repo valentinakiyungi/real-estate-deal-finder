@@ -6,7 +6,7 @@
 
 **Find homes listed below what they're worth.**
 
-A machine-learning price model, an AI listing parser and a deal-hunting agent, delivered as a
+A machine-learning price model, an AI listing parser, and a deal-hunting agent, delivered as a
 mobile-friendly web app.
 
 [**Open the live site**](https://valentinakiyungi.github.io/real-estate-deal-finder/) &nbsp;|&nbsp;
@@ -27,7 +27,7 @@ mobile-friendly web app.
 
 Listing prices are set by sellers, not by the market. Some homes are listed well below what comparable
 homes sell for; others only *look* cheap because the small print mentions foundation trouble, a flood
-zone or a sitting tenant. DealScout reads each listing, estimates a fair value with a likely range, prices
+zone, or a sitting tenant. DealScout reads each listing, estimates a fair value with a likely range, prices
 in the disclosed risks, and tells you which is which.
 
 - **Every estimate comes with a range**, calibrated so it contains the real sale price 80% of the time.
@@ -117,7 +117,7 @@ pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The site opens in your browser. On the first launch the model trains, which takes about 10 seconds.
+The site opens in your browser. On the first launch, the model trains, which takes about 10 seconds.
 
 ### Switch on the AI analyst (optional, free)
 
@@ -144,13 +144,13 @@ python main.py build-site                             # refresh the GitHub Pages
 
 ### Static site on GitHub Pages
 
-The `docs/` folder is a complete static site: HTML, CSS and JavaScript, with the trained model exported to
+The `docs/` folder is a complete static site: HTML, CSS, and JavaScript, with the trained model exported to
 JSON. The price check runs the same trees in the browser, so it needs no server and no API key.
 
 1. On GitHub, open **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, then choose branch `main`
    and folder `/docs`. Save.
-3. After a minute or two the site is live at `https://<your-username>.github.io/real-estate-deal-finder/`.
+3. After a minute or two, the site is live at `https://<your-username>.github.io/real-estate-deal-finder/`.
 
 After retraining the model, run `python main.py build-site` and push to refresh the site. The exporter
 re-scores the exported trees in Python and refuses to write them if they differ from scikit-learn. A test
@@ -160,7 +160,7 @@ then checks the browser engine against Python on 369 listings.
 
 1. Go to <https://share.streamlit.io> and sign in with GitHub.
 2. Choose **Create app**, then **Deploy a public app from GitHub**. Pick this repository, branch `main`
-   and main file `app.py`.
+   and the main file `app.py`.
 3. In **Advanced settings**, choose Python 3.12. For the AI analyst, add to **Secrets**:
    `GEMINI_API_KEY = "your-key"`.
 4. Deploy. To link the two sites, paste the app's URL into `liveAppUrl` at the top of `docs/js/app.js`.
@@ -170,7 +170,7 @@ visit (`AI_RUNS_PER_VISIT` in `ui/state.py`).
 
 ## Use your own data
 
-The sample market is simulated, because listing feeds such as Zillow, Redfin and MLS need API keys and
+The sample market is simulated because listing feeds such as Zillow, Redfin and MLS need API keys and
 have restrictive terms. A simulated market also has a known true value for every home, which is what makes
 the accuracy figures above measurable.
 
